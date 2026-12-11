@@ -4,293 +4,296 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#090910">
-<title>MYSTERY BOX 4.0</title>
+<meta name="theme-color" content="#090d18">
+<title>MYSTERY BOX 7.0</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#090910;color:#eee;font-family:Tahoma;line-height:2}
-header{text-align:center;padding:35px 10px;background:linear-gradient(130deg,#581426,#101018 75%);border-bottom:1px solid #96364b}
-.logo{font-size:30px;font-weight:bold;letter-spacing:2px}
-.logo span{color:#ff526d}
-header p{font-size:11px;color:#c5aeb6}
-main{max-width:950px;margin:auto;padding:16px}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
-.stat,.panel{background:#191821;border:1px solid #39303d;border-radius:12px;padding:13px}
-.stat{text-align:center}
-.stat b{display:block;color:#ff526d;font-size:23px}
-.stat small{font-size:10px;color:#aaa}
-.progress{height:7px;background:#302731;margin:15px 0 25px;border-radius:10px;overflow:hidden}
-.progress div{height:100%;width:0;background:#ef435e}
-.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
-.card{background:#191821;border:1px solid #403440;border-radius:12px;overflow:hidden;cursor:pointer}
-.card img{width:100%;height:130px;object-fit:cover;filter:brightness(.7)}
-.info{padding:10px}
-.info h3{font-size:13px;margin:2px}
-.info small{font-size:10px;color:#aaa}
-.num,.tag{color:#ff6579;font-size:11px}
-button{border:0;border-radius:8px;padding:11px 14px;background:#d83d59;color:white;font-family:inherit;font-weight:bold;cursor:pointer}
-.secondary{background:#302b38}
-#detail{display:none}
-.hero{width:100%;height:220px;object-fit:cover;border-radius:10px}
-.story{font-size:13px;white-space:pre-line;color:#ddd;line-height:2.5}
-.tabs{display:flex;gap:7px;overflow:auto;margin:15px 0}
-.tabs button{white-space:nowrap;font-size:11px}
-.tabs .selected{background:#853047}
-.clue,.suspect,.evidence{background:#25222d;padding:12px;border-radius:9px;margin:10px 0;font-size:12px}
-.clue{border-right:3px solid #e34b62}
-.suspect b{color:#ff7182}
-.evidence img{width:100%;height:150px;object-fit:cover;border-radius:8px}
-.options{display:grid;gap:9px}
-.options button{text-align:right;background:#302b38;border:1px solid #59404c}
-#feedback{font-size:13px;margin-top:12px}
-#hint{font-size:12px;color:#f0c77c}
-footer{text-align:center;color:#777;padding:30px;font-size:11px}
-@media(min-width:650px){.grid{grid-template-columns:repeat(3,1fr)}}
+body{margin:0;background:#090d18;color:#f4f4f8;font-family:Tahoma,Arial}
+header{text-align:center;padding:30px 12px;background:linear-gradient(135deg,#151f35,#090d18);border-bottom:1px solid #29344c}
+h1{margin:0;color:#e8bd62;font-size:30px;letter-spacing:2px}
+header p{color:#aab4c8;font-size:13px}
+.stats{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin:18px}
+.stat{background:#151e30;border:1px solid #293750;padding:12px 20px;border-radius:12px;color:#e8bd62}
+main{max-width:1100px;margin:auto;padding:15px}
+h2{color:#e8bd62}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:13px}
+.case{background:#151e30;border:1px solid #293750;border-radius:14px;padding:15px;cursor:pointer;transition:.2s}
+.case:hover{transform:translateY(-3px);border-color:#e8bd62}
+.case h3{margin:8px 0;color:#f2d18a}
+.case p{color:#aab4c8;font-size:12px}
+.locked{opacity:.42;cursor:not-allowed}
+.done{border-color:#4cae83}
+.tag{font-size:11px;color:#e8bd62}
+button{border:0;border-radius:9px;padding:12px 18px;background:#d6a94f;color:#151515;font-weight:bold;cursor:pointer;font-family:inherit}
+button:hover{background:#f0c66f}
+.back{background:#293750;color:white;margin-bottom:15px}
+.panel{background:#151e30;border:1px solid #293750;border-radius:16px;padding:18px;margin-top:15px}
+.hidden{display:none}
+.story{line-height:2;color:#d9dfeb}
+.photos{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:10px;margin:15px 0}
+.photos img{width:100%;height:130px;object-fit:cover;border-radius:10px;background:#26344b;border:1px solid #34445e}
+.caption{font-size:11px;color:#c5cddd;text-align:center;margin-top:5px}
+.clues li{line-height:2.1;color:#cbd4e4}
+input{width:100%;padding:14px;border-radius:9px;border:1px solid #40516e;background:#0b1220;color:white;font-size:16px;margin:10px 0;font-family:inherit}
+.feedback{font-weight:bold;margin:12px 0;line-height:1.9}
+footer{text-align:center;color:#66748c;padding:30px;font-size:12px}
 </style>
 </head>
 <body>
+
 <header>
-<div class="logo">MYSTERY <span>BOX</span></div>
-<p>THE TRUTH IS HIDDEN. FIND IT.</p>
-<p>🔍 سازمان تحقیقات پرونده‌های محرمانه</p>
+<h1>🕵️ MYSTERY BOX</h1>
+<p>۲۰ پرونده مرموز؛ فقط کارآگاه‌های واقعی حلشان می‌کنند!</p>
 </header>
-<main>
-<section id="archive">
+
 <div class="stats">
-<div class="stat"><b id="completed">۰</b><small>حل‌شده</small></div>
-<div class="stat"><b id="points">۰</b><small>امتیاز</small></div>
-<div class="stat"><b id="remaining">۲۰</b><small>باقی‌مانده</small></div>
+<div class="stat">⭐ امتیاز: <span id="points">0</span></div>
+<div class="stat">🔓 حل‌شده: <span id="count">0</span> / 20</div>
 </div>
-<div class="progress"><div id="bar"></div></div>
-<h3>🗂️ آرشیو پرونده‌ها</h3>
-<p style="font-size:12px;color:#aaa">پرونده‌ها به ترتیب باز می‌شوند. هر تصمیم می‌تواند سرنخی تازه آشکار کند.</p>
-<div class="grid" id="grid"></div>
+
+<main>
+<section id="home">
+<h2>📁 آرشیو پرونده‌ها</h2>
+<p style="color:#aab4c8">پرونده‌ها به ترتیب باز می‌شوند. برای باز کردن پرونده بعدی، باید پرونده قبلی را حل کنی.</p>
+<div class="grid" id="cases"></div>
 </section>
-<section id="detail">
-<button class="secondary" onclick="back()">← بازگشت</button>
-<div class="panel" style="margin-top:14px">
+
+<section id="detail" class="hidden">
+<button class="back" onclick="goHome()">← بازگشت به آرشیو</button>
+<div class="panel">
 <div class="tag" id="number"></div>
 <h2 id="title"></h2>
-<img class="hero" id="hero">
 <div class="story" id="story"></div>
-</div>
-<div class="tabs">
-<button class="selected" onclick="tab('evidence',this)">📂 مدارک</button>
-<button onclick="tab('suspects',this)">👥 مظنون‌ها</button>
-<button onclick="tab('timeline',this)">⏱️ زمان‌بندی</button>
-</div>
-<div class="panel" id="tabContent"></div>
-<div class="panel">
-<h3>🧠 تحلیل نهایی</h3>
-<p id="question" style="font-size:13px"></p>
-<div class="options" id="options"></div>
-<div id="feedback"></div>
-<div id="hint"></div>
-<button class="secondary" onclick="showHint()" style="margin-top:12px">💡 راهنمایی</button>
+<h3>📸 تصاویر و مدارک تصویری</h3>
+<div class="photos" id="photos"></div>
+<h3>🔎 سرنخ‌ها</h3>
+<ul class="clues" id="clues"></ul>
+<h3>❓ سؤال کارآگاهی</h3>
+<p id="question" class="story"></p>
+<input id="answer" placeholder="جواب خود را بنویس..." autocomplete="off">
+<button onclick="checkAnswer()">ثبت پاسخ</button>
+<div class="feedback" id="feedback"></div>
+<p style="color:#9eabc0;font-size:12px" id="hint"></p>
 </div>
 </section>
 </main>
-<footer>MYSTERY BOX 4.0 | FICTIONAL DETECTIVE STORIES</footer>
+
+<footer>MYSTERY BOX 7.0 • پرونده‌ها منتظر کارآگاه تو هستند 🕵️</footer>
+
 <script>
-const names=[
-"عمارت بلک‌وود","پرونده اتاق ۳۰۷","آخرین قطار","راز بیمارستان قدیمی",
-"پرونده ساعت ۱۲","نامه بدون امضا","ناپدید شدن در موزه","راز جزیره مه‌آلود",
-"پرونده کلکسیونر","سایه‌های هتل","کتابخانه خاموش","پرونده شماره ۴۴",
-"راز خانه متروکه","شاهد ناشناس","پرونده الماس سیاه","آخرین پیام",
-"اتاق قفل‌شده","راز خانواده گری","پرونده ایستگاه","آخرین اعتراف"
+const data=[
+{
+title:"سرقت از بانک مرکزی",type:"سرقت",
+story:"صبح دوشنبه مدیر بانک متوجه شد یک کیف حاوی اسناد مهم از اتاق مدیریت ناپدید شده است. درها قفل بوده‌اند و فقط سه نفر به اتاق دسترسی داشته‌اند.",
+photos:["bank","bank vault","security camera","fingerprint","office desk"],
+clues:["دوربین راهرو ساعت ۸:۱۰ ورود نگهبان را ثبت کرده است.","مدیر بانک از ساعت ۷:۳۰ در جلسه بوده است.","اثر انگشت روی کیف متعلق به نگهبان است."],
+question:"چه کسی کیف را برداشته است؟",answer:["نگهبان"],hint:"به اثر انگشت روی کیف توجه کن."
+},
+{
+title:"راز عمارت قدیمی",type:"معمایی",
+story:"در یک عمارت قدیمی، ساعت ارزشمند خانواده ناپدید شده است. پنجره‌ها بسته بوده‌اند و سه نفر در خانه حضور داشته‌اند.",
+photos:["old mansion","antique clock","old key","dusty room","old staircase"],
+clues:["روی زمین کنار ساعت رد خاک دیده می‌شود.","باغبان کفش‌های گلی داشته است.","خدمتکار تمام صبح در آشپزخانه بوده است."],
+question:"چه کسی به ساعت دسترسی داشته است؟",answer:["باغبان"],hint:"رد خاک و کفش‌های گلی را بررسی کن."
+},
+{
+title:"قطار نیمه‌شب",type:"معمایی",
+story:"یک کیف چرمی در قطار شبانه ناپدید شده است. مسافران می‌گویند کسی از کوپه خارج نشده است.",
+photos:["night train","train compartment","leather suitcase","train ticket","railway station"],
+clues:["بلیت یک مسافر برای ایستگاه قبلی بوده است.","چمدان در کوپه شماره ۴ قرار داشته.","مسافر کوپه ۴ گفته در ایستگاه قبلی پیاده شده است."],
+question:"چه کسی فرصت برداشتن کیف را داشته است؟",answer:["مسافر کوپه ۴","مسافر کوپه چهار"],hint:"به حرف مسافر کوپه چهار توجه کن."
+},
+{
+title:"موزه خاموش",type:"سرقت",
+story:"یک مجسمه کوچک از موزه ناپدید شده است. هیچ شیشه‌ای شکسته نشده و سیستم هشدار هم فعال نشده است.",
+photos:["art museum","museum statue","museum gallery","security alarm","museum display case"],
+clues:["کلید ویترین فقط دست مدیر موزه بوده است.","مدیر گفته کلید را گم کرده است.","کلید در کشوی میز مدیر پیدا شده است."],
+question:"چه کسی به ویترین دسترسی داشته است؟",answer:["مدیر"],hint:"چه کسی کلید ویترین را داشته؟"
+},
+{
+title:"پیام روی دیوار",type:"راز",
+story:"روی دیوار دفتر یک شرکت پیامی عجیب نوشته شده است. سه کارمند در آن ساعت در ساختمان بوده‌اند.",
+photos:["office hallway","writing on wall","office notebook","office door","office corridor"],
+clues:["پیام با ماژیک آبی نوشته شده است.","روی میز کارمند اول ماژیک آبی پیدا شده.","کارمند اول گفته تمام روز بیرون بوده است."],
+question:"کدام کارمند مشکوک‌تر است؟",answer:["کارمند اول","اول"],hint:"ماژیک آبی را فراموش نکن."
+},
+{
+title:"راز کتابخانه",type:"راز",
+story:"کتاب نادری از کتابخانه مدرسه گم شده است. کتابدار می‌گوید فقط سه دانش‌آموز به بخش ویژه وارد شده‌اند.",
+photos:["old library","rare book","library bookshelf","library card","reading room"],
+clues:["روی میز مطالعه یک کارت عضویت جا مانده است.","کارت متعلق به دانش‌آموز دوم است.","دانش‌آموز دوم گفته به بخش ویژه نرفته است."],
+question:"کدام دانش‌آموز مشکوک است؟",answer:["دانش آموز دوم","دانش‌آموز دوم","دوم"],hint:"صاحب کارت را پیدا کن."
+},
+{
+title:"هتل شماره ۱۳",type:"معمایی",
+story:"در هتل، یک پاکت مهم از پذیرش ناپدید شده است. کارکنان ادعا می‌کنند هیچ‌کس به میز پذیرش نزدیک نشده است.",
+photos:["hotel reception","hotel corridor","hotel key card","hotel lobby","hotel desk"],
+clues:["دوربین ورودی یک مهمان را ثبت کرده است.","مهمان کارت اتاق ۱۳ را داشته.","پاکت داخل اتاق ۱۳ پیدا شده است."],
+question:"پاکت در کدام اتاق پیدا شده است؟",answer:["۱۳","اتاق ۱۳","سیزده"],hint:"شماره کارت مهمان را ببین."
+},
+{
+title:"پرونده نقاشی گمشده",type:"سرقت",
+story:"تابلوی معروفی از گالری ناپدید شده است. سه نفر در زمان بسته شدن گالری حضور داشته‌اند.",
+photos:["art gallery","oil painting","painting frame","gallery wall","artist studio"],
+clues:["قاب تابلو سالم است.","یک تکه رنگ طلایی روی لباس نقاش دیده شده.","نقاش گفته به تابلو نزدیک نشده است."],
+question:"کدام فرد مشکوک‌تر است؟",answer:["نقاش"],hint:"رنگ طلایی روی لباس چه کسی بود؟"
+},
+{
+title:"راز فانوس دریایی",type:"راز",
+story:"چراغ فانوس دریایی یک شب خاموش شده و کشتی‌ها نتوانسته‌اند مسیر را ببینند. مسئولان دنبال علت هستند.",
+photos:["lighthouse","lighthouse lamp","stormy sea","lighthouse stairs","ocean night"],
+clues:["سوخت چراغ تمام نشده بود.","کلید برق در اتاق کنترل قرار داشت.","مسئول شیفت گفته کلید را خاموش کرده است."],
+question:"چه چیزی باعث خاموشی چراغ شده است؟",answer:["کلید برق","خاموش کردن کلید","کلید"],hint:"به اتاق کنترل و کلید برق فکر کن."
+},
+{
+title:"چمدان ایستگاه",type:"معمایی",
+story:"یک چمدان بدون صاحب در ایستگاه پیدا شده است. داخل آن یک دفترچه و یک بلیت وجود دارد.",
+photos:["train station","travel suitcase","train ticket","station bench","travel notebook"],
+clues:["بلیت برای شهر شیراز است.","دفترچه نام صاحب چمدان را دارد.","نام نوشته‌شده در دفترچه امیر است."],
+question:"نام صاحب چمدان چیست؟",answer:["امیر"],hint:"نام داخل دفترچه را بخوان."
+},
+{
+title:"اتاق قفل‌شده",type:"معمایی",
+story:"یک نامه مهم در اتاقی قفل‌شده پیدا شده است. پنجره باز بوده و پرده‌ها تکان می‌خورده‌اند.",
+photos:["locked room","open window","old letter","curtain","door key"],
+clues:["در از داخل قفل بوده است.","پنجره به باغ باز می‌شده.","رد برگ روی زمین دیده شده است."],
+question:"از کدام مسیر می‌توان وارد اتاق شد؟",answer:["پنجره"],hint:"به پنجره باز توجه کن."
+},
+{
+title:"راز ساعت شکسته",type:"راز",
+story:"ساعت بزرگ سالن ناگهان متوقف شده است. صاحب خانه می‌گوید ساعت همیشه دقیق کار می‌کرده است.",
+photos:["broken wall clock","clock gears","watchmaker tools","living room","clock pendulum"],
+clues:["عقربه‌ها روی ساعت ۹ متوقف شده‌اند.","فنر ساعت از جای خود خارج شده است.","ساعت‌ساز صبح همان روز آن را تعمیر کرده است."],
+question:"چه کسی آخرین بار ساعت را تعمیر کرده است؟",answer:["ساعت ساز","ساعت‌ساز"],hint:"چه کسی صبح به ساعت دست زده؟"
+},
+{
+title:"پرونده باغ مخفی",type:"راز",
+story:"در باغ یک خانه، درختی قدیمی آسیب دیده است. صاحب خانه می‌خواهد بداند چه کسی شبانه وارد باغ شده است.",
+photos:["secret garden","garden gate","footprints soil","garden shovel","old tree"],
+clues:["دروازه باغ باز مانده است.","رد کفش کنار درخت دیده می‌شود.","کفش باغبان همان رد را دارد."],
+question:"چه کسی وارد باغ شده است؟",answer:["باغبان"],hint:"رد کفش را با کفش‌ها مقایسه کن."
+},
+{
+title:"پرونده جعبه موسیقی",type:"سرقت",
+story:"یک جعبه موسیقی قدیمی از خانه‌ای ناپدید شده است. صدای موسیقی آن شب از زیرزمین شنیده شده بود.",
+photos:["music box","old basement","antique furniture","music mechanism","wooden box"],
+clues:["زیرزمین تنها یک ورودی دارد.","کلید زیرزمین دست صاحب خانه بوده.","جعبه موسیقی در کمد زیرزمین پیدا شده است."],
+question:"جعبه موسیقی در کجا پیدا شده است؟",answer:["زیرزمین"],hint:"به محل پیدا شدن جعبه دقت کن."
+},
+{
+title:"راز نامه سوخته",type:"راز",
+story:"نامه‌ای قدیمی در شومینه پیدا شده است. بخشی از نوشته باقی مانده و سه نفر از وجود نامه خبر داشته‌اند.",
+photos:["burnt letter","fireplace","old paper","writing desk","envelope"],
+clues:["روی پاکت نام سارا نوشته شده است.","سارا گفته نامه را ندیده.","دستخط روی پاکت متعلق به سارا است."],
+question:"نام روی پاکت چیست؟",answer:["سارا"],hint:"نام روی پاکت را بخوان."
+},
+{
+title:"پرونده دوربین خاموش",type:"معمایی",
+story:"دوربین یک فروشگاه در یک شب خاص خاموش شده است. مدیر فروشگاه می‌خواهد بداند چه کسی آن را از برق کشیده است.",
+photos:["security camera","electronics store","power cable","monitor screen","shop interior"],
+clues:["کابل دوربین از پریز جدا شده.","پریز پشت میز فروشنده است.","فروشنده گفته برای تمیزکاری کابل را جدا کرده است."],
+question:"چه کسی کابل را جدا کرده است؟",answer:["فروشنده"],hint:"چه کسی پشت میز بوده؟"
+},
+{
+title:"راز کشتی قدیمی",type:"معمایی",
+story:"در کشتی قدیمی یک نقشه دریایی ناپدید شده است. ناخدا می‌گوید نقشه آخرین بار در اتاق فرمان بوده است.",
+photos:["old ship","ship steering wheel","nautical map","captain cabin","ship deck"],
+clues:["نقشه روی میز ناخدا بوده است.","در اتاق فرمان قفل نداشته.","ناخدا آخرین نفری بوده که آنجا مانده است."],
+question:"آخرین فرد حاضر در اتاق فرمان چه کسی بوده؟",answer:["ناخدا"],hint:"به گفته ناخدا دقت کن."
+},
+{
+title:"پرونده گلخانه",type:"راز",
+story:"یک گیاه کمیاب از گلخانه ناپدید شده است. در گلخانه قفل بوده اما سقف شیشه‌ای باز مانده است.",
+photos:["greenhouse","rare plant","glass roof","flower pots","gardening gloves"],
+clues:["خاک روی زمین ریخته است.","دستکش باغبانی کنار گلدان پیدا شده.","باغبان گفته آن روز از دستکش استفاده کرده است."],
+question:"چه کسی از دستکش استفاده کرده است؟",answer:["باغبان"],hint:"صاحب دستکش را پیدا کن."
+},
+{
+title:"راز اتاق زیرشیروانی",type:"معمایی",
+story:"صدای قدم‌هایی از زیرشیروانی شنیده می‌شود، اما صاحب خانه می‌گوید هیچ‌کس آنجا نیست.",
+photos:["attic room","wooden stairs","attic window","old boxes","dusty attic"],
+clues:["روی پله‌ها رد گردوغبار دیده می‌شود.","پنجره زیرشیروانی باز است.","یک گربه در اتاق پیدا می‌شود."],
+question:"چه چیزی باعث صدای قدم‌ها شده است؟",answer:["گربه"],hint:"چه کسی در اتاق پیدا شد؟"
+},
+{
+title:"آخرین سرنخ",type:"پرونده نهایی",
+story:"در آخرین پرونده، یک جعبه اسرارآمیز در دفتر کارآگاه پیدا شده است. روی جعبه نوشته شده: فقط کسی که همه سرنخ‌ها را کنار هم بگذارد می‌تواند آن را باز کند.",
+photos:["mystery box","detective office","magnifying glass","detective notebook","locked treasure chest"],
+clues:["روی جعبه یک علامت سؤال دیده می‌شود.","کلید جعبه زیر دفترچه کارآگاه است.","دفترچه نوشته: پاسخ همه پرونده‌ها در دقت است."],
+question:"مهم‌ترین ویژگی یک کارآگاه برای حل پرونده چیست؟",answer:["دقت","دقیق بودن","دقت کردن"],hint:"به آخرین جمله دفترچه فکر کن."
+}
 ];
-const images=[
-"photo-1518709268805-4e9042af9f23",
-"photo-1516979187457-637abb4f9353",
-"photo-1519608487953-e999c86e7455",
-"photo-1500530855697-b586d89ba3ee",
-"photo-1519681393784-d120267933ba"
-];
-const photo=id=>"https://images.unsplash.com/"+id+"?auto=format&fit=crop&w=1000&q=80";
-const stories=[
-`ساعت ۲۲:۳۰ در عمارت بلک‌وود، یک اثر تاریخی ارزشمند ناپدید می‌شود.
-ادوارد بلک‌وود ادعا می‌کند آخرین بار اثر را ساعت ۲۰:۰۰ داخل ویترین دیده است.
-چهار نفر در ساختمان حضور داشته‌اند.
-دوربین راهرو هیچ خروجی از ساختمان ثبت نکرده است.
-اما گزارش موجودی نشان می‌دهد اثر پیش از زمان ادعایی ادوارد جابه‌جا شده است.
-آیا سرقتی رخ داده یا صاحب عمارت چیزی را پنهان می‌کند؟
-وظیفه تو بازسازی تمام اتفاقات است.`,
-`در هتل قدیمی نورث، اتاق ۳۰۷ در تمام شب قفل بوده است.
-صبح روز بعد، مسئول هتل متوجه ناپدید شدن یک پرونده محرمانه می‌شود.
-کلید اصلی نزد مدیر بوده و نسخه دوم در دفتر پذیرش نگهداری می‌شده است.
-چهار نفر ادعا می‌کنند هیچ‌کدام وارد اتاق نشده‌اند.
-اما دفتر خدمات هتل یک ثبت عجیب دارد:
-درخواست نظافت اتاق ۳۰۷ در ساعتی ثبت شده که هتل تعطیل بوده است.
-چه کسی حقیقت را پنهان می‌کند؟`,
-`در قطار شبانه شمال، کیف اسناد یک شرکت ناپدید شده است.
-قطار در مسیر هیچ توقفی نداشته و چهار مسافر در واگن ویژه حضور داشته‌اند.
-یکی از مسافران ادعا می‌کند تمام مسیر خواب بوده است.
-اما امضای او در دفتر تحویل اسناد دیده می‌شود.
-گزارش دوربین و ساعت ثبت سامانه با یکدیگر اختلاف دارند.
-باید ترتیب اتفاقات را از نو بسازی.`,
-`در بیمارستان متروکه شهر، پرونده‌ای از بایگانی ناپدید شده است.
-مدیر می‌گوید هیچ‌کس به بخش قدیمی دسترسی نداشته.
-اما دفتر نگهبانی سه ورود ثبت کرده است.
-یکی از ثبت‌ها با ساعت دوربین تناقض دارد.
-چهار کارمند درباره شب حادثه روایت‌های متفاوتی دارند.
-کدام روایت با مدارک واقعی سازگار نیست؟`,
-`ساعت بزرگ ایستگاه روی ۱۲:۰۰ متوقف شده است.
-در همان شب یک بسته مهم از دفتر ایستگاه ناپدید شده.
-مدیر ادعا می‌کند بسته پیش از نیمه‌شب خارج شده است.
-اما گزارش سرور زمان دیگری را نشان می‌دهد.
-چهار شاهد هرکدام زمان متفاوتی را به یاد می‌آورند.
-تو باید میان ساعت خراب، حافظه شاهدان و گزارش دیجیتال تفاوت بگذاری.`
-];
-const clues=[
-[
-"دفتر ورود: آرمان ساعت ۱۹:۵۰ وارد شده است.",
-"اظهار آرمان: می‌گوید ساعت ۲۰:۲۰ وارد شده است.",
-"گزارش موجودی: اثر ساعت ۱۹:۳۰ برای عکاسی جابه‌جا شده است.",
-"دوربین: ویترین ساعت ۲۰:۴۰ بسته بوده است."
-],
-[
-"دفتر پذیرش: کلید دوم ساعت ۲۱:۱۰ تحویل گرفته شده است.",
-"گزارش نظافت: درخواست اتاق ۳۰۷ ساعت ۲۲:۰۰ ثبت شده است.",
-"مدیر ادعا می‌کند کلید دوم تمام شب در دفتر بوده است.",
-"سامانه هتل ورود مسئول خدمات را ساعت ۲۲:۱۵ ثبت کرده است."
-],
-[
-"قطار بین ساعت ۲۲ تا ۲۳ توقف نداشته است.",
-"تحویل کیف ساعت ۲۲:۴۰ به نام فرهاد ثبت شده است.",
-"فرهاد می‌گوید از ساعت ۲۲ تا ۲۳ خواب بوده است.",
-"امضای تحویل با نمونه ثبت‌شده او مطابقت دارد."
-],
-[
-"دفتر نگهبانی سه ورود به بخش قدیمی ثبت کرده است.",
-"دوربین ساعت ۲۳:۱۰ حرکت یک نفر را ثبت کرده است.",
-"مدیر می‌گوید بخش از ساعت ۲۲ تعطیل بوده است.",
-"کارت دسترسی یکی از کارکنان بعد از تعطیلی استفاده شده است."
-],
-[
-"ساعت ایستگاه از روز قبل خراب بوده است.",
-"گزارش سرور ساعت ۰۰:۲۵ را ثبت کرده است.",
-"خروج بسته ساعت ۰۰:۲۰ در سامانه ثبت شده است.",
-"شاهد اول زمان را بر اساس ساعت دیواری گفته است."
-]
-];
-const suspects=[
-[
-["آرمان، عکاس","زمان ورود خود را متفاوت از دفتر ثبت اعلام کرده است."],
-["لیلا، مدیر آرشیو","می‌گوید آثار برای بررسی موجودی جابه‌جا شده‌اند."],
-["سامان، مهمان","ادعا می‌کند تمام مدت در سالن بوده است."],
-["مینا، پذیرش","ورود آرمان را پیش از ساعت ۲۰ ثبت کرده است."]
-],
-[
-["مدیر هتل","می‌گوید کلید دوم تمام شب در دفتر بوده است."],
-["مسئول خدمات","درخواست نظافت را ثبت کرده است."],
-["مسئول پذیرش","کلید را تحویل داده است."],
-["مهمان طبقه سوم","صدای باز شدن در را شنیده است."]
-],
-[
-["فرهاد، مسافر","ادعا می‌کند تمام ساعت خواب بوده است."],
-["کیان، مسئول واگن","می‌گوید کیف را تحویل نگرفته است."],
-["رها، مسافر","فرهاد را نزدیک بخش اسناد دیده است."],
-["مانی، مسئول ثبت","می‌گوید اطلاعات را خودش وارد نکرده است."]
-],
-[
-["مدیر بیمارستان","می‌گوید بخش تعطیل بوده است."],
-["نگهبان","ورودها را در دفتر ثبت کرده است."],
-["پرستار","کارت دسترسی داشته است."],
-["بایگان","می‌گوید پرونده را تحویل نداده است."]
-],
-[
-["مدیر ایستگاه","زمان را بر اساس ساعت دیواری اعلام کرده است."],
-["مسئول سامانه","گزارش دیجیتال را ثبت کرده است."],
-["شاهد اول","زمان را از روی ساعت خراب گفته است."],
-["مسئول بسته‌ها","خروج بسته را ثبت کرده است."]
-]
-];
-const answers=[0,1,0,2,1];
-const hints=[
-"زمان ورود آرمان را با دفتر ورود مقایسه کن.",
-"درخواست نظافت را با زمان استفاده از کلید مقایسه کن.",
-"زمان خواب فرهاد را با زمان تحویل مقایسه کن.",
-"کارت دسترسی را با زمان تعطیلی مقایسه کن.",
-"گزارش دیجیتال را با ساعت خراب مقایسه کن."
-];
-const explanations=[
-"آرمان زمان ورود متفاوتی اعلام کرده است. این تناقض نیازمند بررسی است، اما به‌تنهایی اثبات سرقت نیست.",
-"مسئول خدمات باید درباره درخواست نظافت در زمان غیرعادی پاسخ دهد.",
-"فرهاد در بازه‌ای که ادعای خواب داشته، در ثبت تحویل اسناد نامش دیده می‌شود.",
-"کارت دسترسی پرستار پس از تعطیلی استفاده شده است؛ این موضوع باید بررسی شود.",
-"مسئول سامانه با گزارش دیجیتال زمان دقیق‌تری ارائه می‌دهد. ساعت دیواری خراب بوده است."
-];
-let current=0,done=[],score=0,activeTab="evidence";
-const $=id=>document.getElementById(id);
-function update(){
-$("completed").textContent=done.length;
-$("points").textContent=score;
-$("remaining").textContent=20-done.length;
-$("bar").style.width=(done.length/20*100)+"%";
+
+let done=JSON.parse(localStorage.getItem("mb70_done")||"[]");
+let points=Number(localStorage.getItem("mb70_points")||0);
+let current=0;
+
+function updateStats(){
+document.getElementById("points").textContent=points;
+document.getElementById("count").textContent=done.length;
 }
 function render(){
-$("grid").innerHTML=names.map((n,i)=>`
-<div class="card" onclick="openCase(${i})" style="${i>done.length?"opacity:.45":""}">
-<img src="${photo(images[i%5])}">
-<div class="info"><span class="num">FILE #${String(i+1).padStart(3,"0")}</span>
-<h3>${n}</h3>
-<small>${done.includes(i)?"✓ حل شده":i>done.length?"🔒 قفل":"🔍 پرونده محرمانه"}</small></div>
-</div>`).join("");
+const box=document.getElementById("cases");
+box.innerHTML="";
+data.forEach((c,i)=>{
+let unlocked=i===0||done.includes(i-1);
+let el=document.createElement("div");
+el.className="case"+(unlocked?"":" locked")+(done.includes(i)?" done":"");
+el.innerHTML=`<div class="tag">پرونده ${i+1}</div>
+<h3>${unlocked?"📁":"🔒"} ${c.title}</h3>
+<p>${c.type} • ${done.includes(i)?"حل شده ✓":unlocked?"آماده بررسی":"قفل شده"}</p>`;
+el.onclick=()=>{if(unlocked)openCase(i)};
+box.appendChild(el);
+});
+updateStats();
 }
-function openCase(i){
-if(i>done.length)return;
-current=i;
-$("archive").style.display="none";
-$("detail").style.display="block";
-$("number").textContent="FILE #"+String(i+1).padStart(3,"0");
-$("title").textContent=names[i];
-$("hero").src=photo(images[i%5]);
-$("story").textContent=stories[i%5];
-$("question").textContent="کدام گزینه بر اساس مدارک موجود بیشترین تناقض را دارد؟";
-$("feedback").textContent="";
-$("hint").textContent="";
-$("options").innerHTML=suspects[i%5].map((s,j)=>`<button onclick="answer(${j})">${s[0]}</button>`).join("");
-tab("evidence",document.querySelector(".tabs button"));
-}
-function tab(name,btn){
-activeTab=name;
-document.querySelectorAll(".tabs button").forEach(b=>b.classList.remove("selected"));
-btn.classList.add("selected");
-let i=current%5;
-if(name==="evidence"){
-$("tabContent").innerHTML="<h3>📂 مدارک پرونده</h3>"+clues[i].map((x,j)=>`<div class="evidence">مدرک ${j+1}: ${x}<br><img src="${photo(images[(i+j)%5])}"></div>`).join("");
-}
-if(name==="suspects"){
-$("tabContent").innerHTML="<h3>👥 فهرست مظنون‌ها</h3>"+suspects[i].map(s=>`<div class="suspect"><b>${s[0]}</b><br>${s[1]}</div>`).join("");
-}
-if(name==="timeline"){
-$("tabContent").innerHTML="<h3>⏱️ جدول زمانی</h3>"+clues[i].map((x,j)=>`<div class="clue">${j+1}. ${x}</div>`).join("");
-}
-}
-function answer(n){
-let i=current%5;
-if(n===answers[i]){
-$("feedback").innerHTML="✅ تحلیل درست است!<br>"+explanations[i];
-if(!done.includes(current)){done.push(current);score+=100;update();}
-$("options").innerHTML=`<button onclick="next()">پرونده بعدی ←</button>`;
-}else{
-$("feedback").textContent="❌ هنوز مدرک کافی برای این نتیجه نداری. دوباره بررسی کن!";
-}
-}
-function showHint(){$("hint").textContent="💡 "+hints[current%5]}
-function next(){
-if(current<19){
-openCase(current+1);
-}else{
-back();
-}
-}
-function back(){
-$("detail").style.display="none";
-$("archive").style.display="block";
+function goHome(){
+document.getElementById("home").classList.remove("hidden");
+document.getElementById("detail").classList.add("hidden");
 render();
 }
-update();render();
+function openCase(i){
+current=i;
+let c=data[i];
+document.getElementById("home").classList.add("hidden");
+document.getElementById("detail").classList.remove("hidden");
+document.getElementById("number").textContent="پرونده شماره "+(i+1);
+document.getElementById("title").textContent=c.title;
+document.getElementById("story").textContent=c.story;
+document.getElementById("question").textContent=c.question;
+document.getElementById("hint").textContent="💡 راهنمایی: "+c.hint;
+document.getElementById("feedback").textContent="";
+document.getElementById("answer").value="";
+document.getElementById("clues").innerHTML=c.clues.map(x=>`<li>${x}</li>`).join("");
+document.getElementById("photos").innerHTML=c.photos.map((p,j)=>{
+let lock=(i*5)+j+1;
+let url="https://loremflickr.com/700/450/"+encodeURIComponent(p)+"?lock="+lock;
+return `<div><img src="${url}" alt="${p}" loading="lazy" onerror="this.style.display='none'"><div class="caption">مدرک تصویری ${j+1}</div></div>`;
+}).join("");
+}
+function checkAnswer(){
+let val=document.getElementById("answer").value.trim().toLowerCase().replace(/\s/g,"");
+let accepted=data[current].answer.map(x=>x.toLowerCase().replace(/\s/g,""));
+let fb=document.getElementById("feedback");
+if(accepted.includes(val)){
+if(!done.includes(current)){
+done.push(current);
+points+=100;
+localStorage.setItem("mb70_done",JSON.stringify(done));
+localStorage.setItem("mb70_points",points);
+}
+fb.style.color="#69d6a2";
+fb.textContent="🎉 آفرین کارآگاه! پرونده با موفقیت حل شد. ۱۰۰ امتیاز گرفتی!";
+updateStats();
+if(current<19&&!done.includes(current+1)){
+fb.innerHTML+="<br>🔓 پرونده بعدی باز شد!";
+}
+}else{
+fb.style.color="#ff7777";
+fb.textContent="❌ پاسخ درست نیست! دوباره سرنخ‌ها را بررسی کن.";
+}
+}
+render();
 </script>
 </body>
 </html>
