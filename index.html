@@ -811,6 +811,7 @@ make(20,"پرونده نهایی کارآگاه","پرونده نهایی","اف
 
 ];
   
+
 const $ = id => document.getElementById(id);
 
 let completed = JSON.parse(localStorage.getItem("mb80_done") || "[]");
@@ -819,33 +820,44 @@ let currentCase = null;
 let hintUsed = false;
 
 function saveProgress(){
-  localStorage.setItem("mb80_done",JSON.stringify(completed));
-  localStorage.setItem("mb80_points",String(points));
+  localStorage.setItem("mb80_done", JSON.stringify(completed));
+  localStorage.setItem("mb80_points", String(points));
 }
 
 function unlocked(id){
-  return id === 1 || completed.includes(id-1);
+  return id === 1 || completed.includes(id - 1);
 }
 
 function updateStats(){
-  $("score").textContent = points;
-  $("done").textContent = completed.length;
-  $("progress").textContent = Math.round(completed.length / cases.length * 100) + "%";
+  $("points").textContent = points;
+  $("count").textContent = completed.length + " / 20";
 }
 
 function renderCases(){
-  $("caseList").innerHTML = cases.map(c=>{
+  $("cases").innerHTML = cases.map(c => {
     const done = completed.includes(c.id);
     const open = unlocked(c.id);
 
     return `
-      <div class="case-card ${done?"done":""} ${!open?"locked":""}"
-           onclick="${open?`openCase(${c.id})`:""}">
-        <div class="case-number">پرونده ${String(c.id).padStart(2,"0")}</div>
-        <h3>${c.title}</h3>
-        <p>${c.category} • ${c.level}</p>
-        <div class="case-status">
-          ${done?"✅ حل شده":open?"🔓 باز":"🔒 قفل"}
+      <div class="case-card"
+        onclick="${open ? `openCase(${c.id})` : ""}"
+        style="
+          background:#17233d;
+          border:1px solid #394765;
+          border-radius:16px;
+          padding:18px;
+          margin:12px 0;
+          cursor:${open ? "pointer" : "not-allowed"};
+          opacity:${open ? "1" : ".55"};
+          text-align:right;
+        ">
+        <div style="color:#e9c879;font-size:13px">
+          پرونده ${String(c.id).padStart(2,"0")}
+        </div>
+        <h3 style="color:white;margin:10px 0">${c.title}</h3>
+        <p style="color:#aab4ca">${c.category} • ${c.level}</p>
+        <div style="color:#e9c879">
+          ${done ? "✅ حل شده" : open ? "🔓 شروع پرونده" : "🔒 قفل"}
         </div>
       </div>
     `;
@@ -855,7 +867,7 @@ function renderCases(){
 }
 
 function openCase(id){
-  const c = cases.find(x=>x.id===id);
+  const c = cases.find(x => x.id === id);
   if(!c || !unlocked(id)) return;
 
   currentCase = c;
@@ -864,11 +876,11 @@ function openCase(id){
   $("home").classList.add("hidden");
   $("detail").classList.remove("hidden");
 
-  $("caseTitle").textContent = c.title;
-  $("caseNumber").textContent = "پرونده شماره " + c.id;
-  $("caseIntro").textContent = c.intro;
-  $("caseScene").textContent = c.scene;
-  $("caseQuestion").textContent = c.question;
+  $("number").textContent = "پرونده شماره " + c.id;
+  $("title").textContent = c.title;
+  $("intro").textContent = c.intro;
+  $("scene").textContent = c.scene;
+  $("question").textContent = c.question;
 
   $("suspects").innerHTML = c.suspects.map((s,i)=>`
     <div class="info-item">
@@ -879,21 +891,20 @@ function openCase(id){
 
   $("timeline").innerHTML = c.timeline.map((t,i)=>`
     <div class="timeline-item">
-      <span class="timeline-number">${i+1}</span>
-      <span>${t}</span>
+      <strong>${i+1}.</strong> ${t}
     </div>
   `).join("");
 
   $("clues").innerHTML = c.clues.map((t,i)=>`
     <div class="clue-item">
-      <span>🔍 سرنخ ${i+1}</span>
+      <strong>🔍 سرنخ ${i+1}</strong>
       <p>${t}</p>
     </div>
   `).join("");
 
   $("interviews").innerHTML = c.interviews.map((t,i)=>`
     <div class="info-item">
-      <strong>گفته شماره ${i+1}</strong>
+      <strong>گفته ${i+1}</strong>
       <p>${t}</p>
     </div>
   `).join("");
@@ -902,28 +913,22 @@ function openCase(id){
     <div class="photo-card">
       <img
         src="https://loremflickr.com/700/450/${encodeURIComponent(tag)}?lock=${c.id*10+i}"
-        alt="تصویر مرتبط با ${c.title}"
+        alt="${c.title}"
         loading="lazy"
-        onerror="this.style.display='none'"
+        style="width:100%;border-radius:12px"
       >
-      <p>تصویر ${i+1} پرونده</p>
+      <p>تصویر ${i+1}</p>
     </div>
   `).join("");
 
-  $("answerInput").value="";
-  $("result").innerHTML="";
-  $("hintBox").classList.add("hidden");
-
-  $("hintButton").disabled=false;
-  $("submitButton").disabled=completed.includes(id);
-
-  $("submitButton").textContent =
-    completed.includes(id) ? "این پرونده قبلاً حل شده" : "ثبت پاسخ نهایی";
+  $("answer").value = "";
+  $("feedback").innerHTML = "";
+  $("hint").classList.add("hidden");
 
   window.scrollTo({top:0,behavior:"smooth"});
 }
 
-function backHome(){
+function goHome(){
   $("detail").classList.add("hidden");
   $("home").classList.remove("hidden");
   renderCases();
@@ -933,12 +938,9 @@ function backHome(){
 function showHint(){
   if(!currentCase) return;
 
-  $("hintBox").classList.remove("hidden");
-  $("hintBox").textContent="💡 راهنمایی: "+currentCase.hint;
-
-  if(!hintUsed){
-    hintUsed=true;
-  }
+  $("hint").classList.remove("hidden");
+  $("hint").textContent = "💡 راهنمایی: " + currentCase.hint;
+  hintUsed = true;
 }
 
 function normalizeAnswer(value){
@@ -949,67 +951,59 @@ function normalizeAnswer(value){
     .toLowerCase();
 }
 
-function submitAnswer(){
+function checkAnswer(){
   if(!currentCase) return;
 
-  const answer=normalizeAnswer($("answerInput").value);
+  const answer = normalizeAnswer($("answer").value);
+  const correct = normalizeAnswer(currentCase.answer);
 
   if(!answer){
-    $("result").innerHTML=
+    $("feedback").innerHTML =
       '<div class="wrong">⚠️ اول پاسخ خودت را بنویس!</div>';
     return;
   }
 
-  const correct=normalizeAnswer(currentCase.answer);
-
-  if(answer===correct){
+  if(answer === correct){
     if(!completed.includes(currentCase.id)){
       completed.push(currentCase.id);
 
-      const earned=hintUsed?50:100;
-      points+=earned;
+      const earned = hintUsed ? 50 : 100;
+      points += earned;
 
       saveProgress();
 
-      $("result").innerHTML=`
+      $("feedback").innerHTML = `
         <div class="success">
           <h3>🎉 آفرین! پرونده حل شد!</h3>
           <p>پاسخ درست: ${currentCase.answer}</p>
-          <p>امتیاز دریافت‌شده: ${earned}</p>
+          <p>امتیاز این پرونده: ${earned}</p>
           <p>امتیاز کل: ${points}</p>
-          <p>پرونده بعدی برایت باز شد 🔓</p>
+          <p>🔓 پرونده بعدی باز شد!</p>
         </div>
       `;
 
-      $("submitButton").disabled=true;
-      $("submitButton").textContent="پرونده حل شد";
+      updateStats();
     }else{
-      $("result").innerHTML=`
-        <div class="success">
-          این پرونده را قبلاً حل کرده‌ای! ✅
-        </div>
-      `;
+      $("feedback").innerHTML =
+        '<div class="success">این پرونده را قبلاً حل کرده‌ای! ✅</div>';
     }
   }else{
-    $("result").innerHTML=`
+    $("feedback").innerHTML = `
       <div class="wrong">
         <h3>❌ پاسخ درست نیست!</h3>
-        <p>دوباره سرنخ‌ها را بررسی کن و تلاش کن.</p>
+        <p>سرنخ‌ها را دوباره بررسی کن.</p>
       </div>
     `;
   }
 }
 
 function resetGame(){
-  const ok=confirm("تمام پیشرفت و امتیازها پاک شوند؟");
+  if(!confirm("تمام پیشرفت و امتیازها پاک شوند؟")) return;
 
-  if(!ok) return;
-
-  completed=[];
-  points=0;
-
+  completed = [];
+  points = 0;
   saveProgress();
-  backHome();
+  goHome();
 }
 
 renderCases();
