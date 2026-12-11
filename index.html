@@ -1,0 +1,232 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#100d12">
+<title>MYSTERY BOX | پرونده‌های محرمانه</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;background:#100d12;color:#f5f0ee;
+ font-family:Tahoma,Arial,sans-serif;
+ min-height:100vh;
+}
+header{
+ padding:25px 18px;text-align:center;
+ background:linear-gradient(145deg,#321016,#100d12 75%);
+ border-bottom:1px solid #63232c;
+}
+.logo{font-size:30px;font-weight:900;letter-spacing:2px}
+.logo span{color:#e74b58}
+.sub{color:#b9a9aa;font-size:12px;margin-top:9px}
+.container{max-width:900px;margin:auto;padding:20px 15px}
+.stats{
+ display:grid;grid-template-columns:repeat(3,1fr);
+ gap:10px;margin-bottom:22px
+}
+.stat{
+ background:#1c171d;border:1px solid #39252c;
+ border-radius:12px;padding:14px;text-align:center
+}
+.stat strong{display:block;color:#ff5965;font-size:22px}
+.stat small{color:#b9a9aa;font-size:11px}
+.section-title{font-size:17px;margin:25px 0 15px}
+.progress{
+ height:9px;background:#30252b;border-radius:20px;
+ overflow:hidden;margin:12px 0 22px
+}
+.progress div{
+ height:100%;width:0;background:#ed4655;
+ transition:.4s
+}
+.grid{
+ display:grid;grid-template-columns:repeat(2,1fr);gap:12px
+}
+.case{
+ background:#1c171d;border:1px solid #3c292f;
+ border-radius:14px;padding:16px;cursor:pointer;
+ transition:.2s;min-height:110px
+}
+.case:active{transform:scale(.97)}
+.case.locked{opacity:.42;cursor:not-allowed}
+.case.active{border-color:#e84c5a;box-shadow:0 0 14px #b72c4030}
+.case .number{font-size:11px;color:#ed5965}
+.case h3{font-size:14px;margin:10px 0}
+.case small{font-size:10px;color:#aa9ca0}
+button{
+ border:0;border-radius:10px;padding:13px;
+ background:#d83e4e;color:white;font-weight:bold;
+ font-family:inherit;cursor:pointer
+}
+button.secondary{background:#30242a}
+button:active{transform:scale(.97)}
+#game{
+ display:none;background:#1c171d;border:1px solid #55323b;
+ padding:19px;border-radius:16px;margin-top:20px
+}
+#game h2{color:#ff626d;font-size:21px}
+.story{
+ line-height:2;font-size:14px;color:#e0d5d5;
+ background:#120f13;padding:15px;border-radius:12px
+}
+.clue{
+ background:#30232a;border-right:3px solid #e34b59;
+ padding:12px;margin:10px 0;border-radius:7px;
+ font-size:13px;line-height:1.9
+}
+.options{display:grid;gap:10px;margin-top:18px}
+.options button{
+ background:#30242a;border:1px solid #60404a;text-align:right
+}
+.options button:hover{background:#54303a}
+#feedback{margin-top:15px;line-height:2;font-size:13px}
+footer{text-align:center;padding:35px 10px;color:#756970;font-size:11px}
+@media(min-width:650px){.grid{grid-template-columns:repeat(4,1fr)}}
+</style>
+</head>
+<body>
+
+<header>
+ <div class="logo">MYSTERY <span>BOX</span></div>
+ <div class="sub">THE TRUTH IS HIDDEN. FIND IT.</div>
+ <div class="sub">🔍 مرکز تحقیقات پرونده‌های محرمانه</div>
+</header>
+
+<main class="container">
+ <div class="stats">
+  <div class="stat"><strong id="completed">۰</strong><small>پرونده حل‌شده</small></div>
+  <div class="stat"><strong id="points">۰</strong><small>امتیاز کل</small></div>
+  <div class="stat"><strong id="remaining">۲۰</strong><small>پرونده باقی‌مانده</small></div>
+ </div>
+
+ <div class="section-title">📊 میزان پیشرفت شما</div>
+ <div class="progress"><div id="bar"></div></div>
+
+ <div class="section-title">🗂️ آرشیو پرونده‌ها</div>
+ <div class="grid" id="cases"></div>
+
+ <section id="game">
+  <button class="secondary" onclick="closeCase()">← بازگشت به پرونده‌ها</button>
+  <h2 id="caseTitle"></h2>
+  <div class="sub" id="caseNumber"></div>
+  <h3>📖 شرح پرونده</h3>
+  <div class="story" id="story"></div>
+  <h3>🔎 مدارک و سرنخ‌ها</h3>
+  <div id="clues"></div>
+  <h3>🧩 سؤال نهایی</h3>
+  <p id="question"></p>
+  <div class="options" id="options"></div>
+  <div id="feedback"></div>
+  <button class="secondary" onclick="hint()" style="margin-top:15px">💡 دریافت راهنما</button>
+  <div id="hintText"></div>
+ </section>
+</main>
+
+<footer>MYSTERY BOX © 2026 | تمام پرونده‌ها داستانی هستند</footer>
+
+<script>
+const data=[
+["اتاق شماره ۱۳","یک اتاق در هتلی قدیمی پیدا شده که در آن همه‌چیز مرتب است، اما یک نکته عجیب وجود دارد.","پنجره از داخل قفل است. در اتاق هیچ بالکنی وجود ندارد. کلید اتاق روی میز است.","چطور ممکن است فردی از اتاق خارج شده باشد؟",["از پنجره","از در باز","اصلاً کسی خارج نشده"],2,"اتاق از ابتدا خالی بوده؛ هیچ مدرکی برای خروج کسی وجود ندارد."],
+["نامه مرموز","یک نامه به دست مدیر مدرسه رسیده است. فرستنده ادعا می‌کند فردا اتفاق مهمی رخ خواهد داد.","نامه تاریخ فردا را دارد، اما روی پاکت مهر امروز ثبت شده است.","کدام نکته بیش از همه مشکوک است؟",["تاریخ نامه","رنگ پاکت","اندازه کاغذ"],0,"تاریخ نامه با زمان ارسال آن تناقض دارد."],
+["قطار نیمه‌شب","قطاری در ایستگاهی متوقف شده و مسافری ادعا می‌کند تمام مسیر خواب بوده است.","مسافر می‌گوید صدای سوت ایستگاه را شنیده، اما قطار هنوز به ایستگاه نرسیده بود.","چه چیزی ادعای او را زیر سؤال می‌برد؟",["شنیدن صدای سوت","خواب بودن","نشستن کنار پنجره"],0,"او صدایی را توصیف کرده که هنوز نباید شنیده می‌شد."],
+["ساعت متوقف‌شده","ساعت دیواری یک عمارت روی ساعت هشت متوقف شده است.","تمام ساعت‌های دیگر عمارت ساعت نه را نشان می‌دهند.","کدام ساعت قابل اعتمادتر است؟",["ساعت دیواری","ساعت‌های دیگر","هیچ‌کدام"],1,"چند ساعت مستقل یک زمان یکسان را نشان می‌دهند."],
+["هویت گمشده","دو نفر با نام یکسان وارد یک مسابقه شده‌اند.","شماره شرکت‌کننده‌ها متفاوت است و اطلاعات ثبت‌نام هر دو کامل است.","برای تشخیص آن‌ها چه چیزی مهم‌تر است؟",["نام یکسان","شناسه ثبت‌نام","رنگ لباس"],1,"شناسه ثبت‌نام برای هر فرد منحصربه‌فرد است."],
+["عمارت خاموش","در یک عمارت، چراغ‌ها خاموش شده‌اند. نگهبان ادعا می‌کند هیچ‌کس وارد نشده است.","دفتر ورود نشان می‌دهد یک نفر کلید مخصوص داشته است.","کدام مدرک باید بررسی شود؟",["دفتر ورود","رنگ دیوار","تعداد پنجره‌ها"],0,"دفتر ورود اطلاعات مستقیمی از رفت‌وآمد دارد."],
+["رمز گاوصندوق","یک گاوصندوق با رمز سه‌رقمی باز می‌شود.","رمز کمتر از ۵۰۰ است. رقم اول ۲، رقم دوم دو برابر رقم اول و رقم سوم صفر است.","رمز کدام است؟",["۲۴۰","۴۲۰","۲۲۰"],0,"دو برابر دو می‌شود چهار و رقم آخر صفر است."],
+["آخرین تماس","یک تلفن همراه سابقه سه تماس دارد.","تماس اول ساعت ۱۰، تماس دوم ساعت ۱۱ و تماس سوم ساعت ۱۲ ثبت شده است.","کدام تماس آخرین تماس بوده؟",["تماس اول","تماس دوم","تماس سوم"],2,"ساعت ۱۲ از دو زمان دیگر دیرتر است."],
+["عکس قدیمی","یک عکس قدیمی در آرشیو پیدا شده است.","در پشت عکس نوشته شده: تابستان ۱۳۷۰. اما در تصویر یک وسیله ساخته‌شده در سال ۱۳۸۰ دیده می‌شود.","مشکل عکس چیست؟",["تاریخ نوشته‌شده","کیفیت عکس","اندازه تصویر"],0,"شیء داخل عکس نمی‌تواند پیش از ساخته شدنش در تصویر ظاهر شده باشد."],
+["مسافر ناشناس","سه مسافر وارد یک ایستگاه شده‌اند.","یکی بلیت مقصد شمال، دیگری جنوب و سومی شرق را دارد. تابلو مقصد قطار غرب را نشان می‌دهد.","چه کسی بلیت متناسب با قطار ندارد؟",["مسافر اول","مسافر دوم","هر سه"],2,"هیچ‌کدام مقصد غرب را ندارند."],
+["راز کتابخانه","کتابی از قفسه ناپدید شده است.","فهرست کتابخانه نشان می‌دهد کتاب به بخش دیگری منتقل شده است.","اولین اقدام منطقی چیست؟",["بررسی فهرست","متهم کردن نگهبان","تعویض قفل"],0,"فهرست، محل جدید کتاب را مشخص می‌کند."],
+["کلید نقره‌ای","سه کلید روی میز قرار دارد.","فقط یکی از کلیدها با قفل سازگار است و روی آن علامت ستاره دیده می‌شود.","کدام کلید باید آزمایش شود؟",["کلید ستاره‌دار","کلید گرد","کلید بلند"],0,"سرنخ مستقیماً کلید دارای علامت ستاره را مشخص می‌کند."],
+["پرونده بدون نام","یک سند محرمانه بدون نام صاحب آن پیدا شده است.","در پایین سند شماره پرونده و تاریخ ثبت وجود دارد.","کدام مورد برای شناسایی بهتر است؟",["رنگ کاغذ","شماره پرونده","اندازه فونت"],1,"شماره پرونده شناسه دقیق سند است."],
+["هفت دقیقه تاریکی","چراغ‌های یک ساختمان برای مدتی خاموش شده‌اند.","گزارش‌ها می‌گویند خاموشی دقیقاً هفت دقیقه طول کشیده است.","برای فهمیدن علت، کدام مدرک مهم‌تر است؟",["گزارش برق","رنگ چراغ‌ها","تعداد اتاق‌ها"],0,"گزارش برق اطلاعات مربوط به خاموشی را ثبت می‌کند."],
+["نقشه مخفی","یک نقشه قدیمی با چند علامت پیدا شده است.","علامت ضربدر کنار کتابخانه و علامت دایره کنار در اصلی قرار دارد.","کدام مکان با علامت ضربدر مشخص شده؟",["در اصلی","کتابخانه","حیاط"],1,"طبق توضیح، ضربدر کنار کتابخانه است."],
+["شاهد خاموش","یک شاهد حاضر به صحبت نیست، اما یادداشتی تحویل داده است.","در یادداشت سه زمان و دو نام ثبت شده است.","بهترین کار چیست؟",["نادیده گرفتن یادداشت","بررسی ارتباط زمان‌ها و نام‌ها","حدس زدن"],1,"ارتباط میان اطلاعات ثبت‌شده می‌تواند سرنخ ایجاد کند."],
+["پیام رمزگذاری‌شده","پیامی با حروف جابه‌جا شده پیدا شده است.","کلید رمز می‌گوید هر حرف یک خانه به جلو منتقل شده است. برای خواندن پیام باید یک خانه عقب برویم.","چه کاری باید انجام دهیم؟",["یک خانه جلو","یک خانه عقب","دو خانه عقب"],1,"برای برگرداندن رمز، جابه‌جایی را معکوس می‌کنیم."],
+["هتل سایه‌ها","در هتلی سه اتاق رزرو شده است.","اتاق اول خالی، اتاق دوم رزرو نشده و اتاق سوم مهمان ثبت‌شده دارد.","کدام اتاق قطعاً مهمان ثبت‌شده دارد؟",["اول","دوم","سوم"],2,"اطلاعات ثبت‌نام اتاق سوم را مشخص می‌کند."],
+["معمای سه مظنون","سه نفر درباره گم شدن یک کتاب صحبت می‌کنند.","فقط یک نفر حقیقت را می‌گوید. الف: من کتاب را ندیدم. ب: الف دروغ می‌گوید. ج: ب دروغ می‌گوید.","اگر الف راستگو باشد، چه کسی دروغگوست؟",["ب و ج","فقط ب","فقط ج"],0,"اگر الف راست بگوید، ب خلاف حقیقت حرف زده و ج نیز درباره ب درست گفته؛ پس پاسخ منطقی: فقط ب است."]
+,["حقیقت آخر","در آخرین پرونده، یک رمز نهایی باید حل شود.","عددهای ۲، ۴، ۸، ۱۶ و ؟ یک الگوی مشخص دارند.","عدد بعدی چیست؟",["۲۰","۲۴","۳۲"],2,"هر عدد دو برابر عدد قبلی است. ۱۶ ضربدر ۲ می‌شود ۳۲."]
+];
+
+let solved=JSON.parse(localStorage.getItem("mb_solved")||"[]");
+let points=Number(localStorage.getItem("mb_points")||0);
+let current=-1;
+let usedHint=false;
+
+const fa=n=>n.toLocaleString("fa-IR");
+
+function save(){
+ localStorage.setItem("mb_solved",JSON.stringify(solved));
+ localStorage.setItem("mb_points",points);
+}
+
+function render(){
+ document.getElementById("completed").textContent=fa(solved.length);
+ document.getElementById("points").textContent=fa(points);
+ document.getElementById("remaining").textContent=fa(20-solved.length);
+ document.getElementById("bar").style.width=(solved.length/20*100)+"%";
+ const box=document.getElementById("cases");
+ box.innerHTML="";
+ data.forEach((c,i)=>{
+  let unlocked=i===0||solved.includes(i-1);
+  let el=document.createElement("div");
+  el.className="case "+(!unlocked?"locked":solved.includes(i)?"":"active");
+  el.innerHTML=`<div class="number">CASE #${fa(i+1).padStart(2,"۰")}</div><h3>${c[0]}</h3><small>${solved.includes(i)?"✓ تکمیل شده":unlocked?"🔓 آماده بررسی":"🔒 قفل شده"}</small>`;
+  if(unlocked)el.onclick=()=>openCase(i);
+  box.appendChild(el);
+ });
+}
+function openCase(i){
+ current=i;usedHint=false;
+ const c=data[i];
+ document.getElementById("game").style.display="block";
+ document.getElementById("caseTitle").textContent=c[0];
+ document.getElementById("caseNumber").textContent="پرونده شماره "+fa(i+1);
+ document.getElementById("story").textContent=c[1];
+ document.getElementById("clues").innerHTML='<div class="clue">'+c[2]+'</div>';
+ document.getElementById("question").textContent=c[3];
+ document.getElementById("hintText").textContent="";
+ document.getElementById("feedback").textContent="";
+ const opts=document.getElementById("options");
+ opts.innerHTML="";
+ c[4].forEach((v,j)=>{
+  let b=document.createElement("button");
+  b.textContent=v;
+  b.onclick=()=>answer(j);
+  opts.appendChild(b);
+ });
+ document.getElementById("game").scrollIntoView({behavior:"smooth"});
+}
+function answer(j){
+ const c=data[current];
+ const feedback=document.getElementById("feedback");
+ if(solved.includes(current)){
+  feedback.textContent="این پرونده قبلاً حل شده است. ✓";
+  return;
+ }
+ if(j===c[5]){
+  solved.push(current);
+  points+=usedHint?5:10;
+  save();render();
+  feedback.innerHTML="🎉 آفرین! پرونده با موفقیت حل شد.<br>🏆 "+(usedHint?5:10)+" امتیاز دریافت کردی.<br>"+c[6];
+  document.getElementById("options").innerHTML='<button onclick="closeCase()">ادامه و مشاهده پرونده‌ها ←</button>';
+ }else{
+  feedback.textContent="❌ پاسخ درست نیست! دوباره به سرنخ‌ها دقت کن.";
+ }
+}
+function hint(){
+ if(current<0)return;
+ usedHint=true;
+ document.getElementById("hintText").textContent="💡 راهنما: "+data[current][6];
+}
+function closeCase(){
+ document.getElementById("game").style.display="none";
+ render();
+ window.scrollTo({top:0,behavior:"smooth"});
+}
+render();
+</script>
+</body>
+</html>
